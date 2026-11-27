@@ -1,10 +1,10 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
 use gpui::{
-    App, Bounds, Context, Render, Window, WindowBounds, WindowOptions, div, px, rgb, size,
+    App, Application, Bounds, Context, Render, Window, WindowBounds, WindowOptions, div, px, rgb,
+    size,
 };
 use gpui::prelude::*;
-use gpui_platform::application;
 
 const CANVAS: u32 = 0xF5F7FB;
 const SURFACE: u32 = 0xFFFFFF;
@@ -230,7 +230,7 @@ fn dot(color: u32) -> impl IntoElement {
 }
 
 fn main() {
-    application().run(|cx: &mut App| {
+    Application::new().run(|cx: &mut App| {
         let bounds = Bounds::centered(None, size(px(1280.), px(820.)), cx);
         cx.open_window(
             WindowOptions {
